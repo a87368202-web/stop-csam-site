@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f19">
+<title>Stop CSAM — Report. Protect. Act.</title>
+<style>
+:root{--bg:#0b0f19;--surface:#131a2a;--surface-hover:#1c2540;--text:#e6edf7;--muted:#a3b0c5;--accent:#ff3b5c;--accent-hover:#ff5c78;--safe:#2ecc71;--warn:#f5a623;--border:#22304a;--radius:12px;--shadow:0 8px 24px rgba(0,0,0,.4);--t:.25s cubic-bezier(.2,.7,.3,1)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden;padding-bottom:env(safe-area-inset-bottom)}
+a{color:var(--accent);text-decoration:none;transition:color var(--t)}
+a:hover{color:var(--accent-hover);text-decoration:underline}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.emergency{background:var(--accent);color:#fff;text-align:center;padding:.7rem 1rem;font-weight:650;font-size:.88rem}
+header{background:linear-gradient(180deg,#1a0b14 0%,var(--bg) 100%);border-bottom:1px solid var(--border);padding:1.5rem 1rem 2rem;text-align:center}
+.lang-switch{display:flex;justify-content:center;gap:.4rem;margin-bottom:1rem;flex-wrap:wrap}
+.lang-btn{background:transparent;border:1px solid var(--border);color:var(--muted);padding:.4rem .9rem;border-radius:6px;cursor:pointer;font-weight:650;font-size:.82rem}
+.lang-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.lang-btn:hover{border-color:var(--muted);color:var(--text)}
+header h1{font-size:clamp(1.6rem,6vw,2.7rem);font-weight:800;margin-bottom:.5rem;letter-spacing:-.02em}
+header h1 span{color:var(--accent)}
+header p{color:var(--muted);max-width:650px;margin:0 auto 1.25rem;font-size:.97rem}
+.hero-cta{display:inline-block;background:var(--accent);color:#fff;padding:.9rem 2rem;border-radius:10px;font-weight:700;font-size:1.02rem;box-shadow:0 6px 20px rgba(255,59,92,.3)}
+.hero-cta:hover{background:var(--accent-hover);color:#fff;text-decoration:none}
+main{max-width:1080px;margin:0 auto;padding:2rem 1rem 3rem}
+section{margin-bottom:3rem;scroll-margin-top:1rem}
+.section-title{font-size:1.3rem;font-weight:750;margin-bottom:1rem;display:flex;align-items:center;gap:.55rem}
+.section-title:before{content:"";width:4px;height:1.3rem;background:var(--accent);border-radius:2px;flex-shrink:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;display:flex;flex-direction:column;transition:transform var(--t),border-color var(--t),box-shadow var(--t)}
+.card:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:var(--shadow)}
+.card h3{font-size:1.05rem;margin-bottom:.35rem;line-height:1.3}
+.meta{font-size:.76rem;color:var(--muted);margin-bottom:.65rem}
+.meta span{display:block;margin-bottom:.12rem}
+.card p{color:var(--muted);font-size:.9rem;margin-bottom:1rem;flex:1}
+.card .btn{display:inline-block;background:var(--accent);color:#fff;padding:.55rem 1rem;border-radius:8px;font-weight:650;font-size:.86rem;align-self:flex-start;text-align:center}
+.card .btn:hover{background:var(--accent-hover);text-decoration:none}
+.form-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;max-width:680px;margin:0 auto}
+.checker-desc{color:var(--muted);font-size:.92rem;margin-bottom:1rem}
+.input-group{display:flex;gap:.55rem;flex-wrap:wrap}
+.form-control{flex:1 1 220px;min-width:0;padding:.8rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font:inherit}
+.btn-check{background:var(--safe);color:#fff;border:0;padding:.8rem 1.4rem;border-radius:8px;font-weight:700;cursor:pointer;font:inherit}
+.msg{margin-top:.8rem;padding:.75rem;border-radius:8px;font-weight:600;text-align:center;display:none;font-size:.9rem;line-height:1.5}
+.msg.show{display:block}.msg.warn{background:rgba(245,166,35,.12);color:#ffd27d;border:1px solid var(--warn)}.msg.error{background:rgba(255,59,92,.12);color:#ff9bad;border:1px solid var(--accent)}
+.text-block{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;font-size:.93rem;color:var(--muted)}
+.text-block h3{color:var(--text);margin:1.2rem 0 .45rem;font-size:1rem}
+.text-block h3:first-child{margin-top:0}
+.text-block ul{padding-left:1.3rem;margin:.5rem 0 .9rem}
+.text-block li{margin-bottom:.4rem}
+.text-block p{margin-bottom:.8rem}
+.text-block p:last-child{margin-bottom:0}
+details{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:.65rem;overflow:hidden}
+summary{padding:1rem 1.25rem;cursor:pointer;font-weight:650;color:var(--text);list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center}
+summary:hover{background:var(--surface-hover)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--accent);font-size:1.25rem}
+details[open] summary:after{content:"−"}
+.answer{padding:0 1.25rem 1rem;color:var(--muted);font-size:.92rem}
+footer{border-top:1px solid var(--border);padding:2rem 1rem;text-align:center;color:var(--muted);font-size:.84rem;background:#080b12}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.25rem;margin-bottom:1rem}
+.foot-links a{color:var(--text);font-size:.88rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:520px){header{padding:1rem .75rem 1.5rem}main{padding:1.5rem .75rem 2rem}.grid{grid-template-columns:1fr}.section-title{font-size:1.15rem}.hero-cta{display:block;width:100%}.form-box{padding:1.1rem}summary{padding:.9rem 1rem}.answer{padding:0 1rem .9rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="emergency" id="emergencyBar" role="note"></div>
+<header>
+  <div class="lang-switch" role="group" aria-label="Language selector">
+    <button class="lang-btn active" type="button" data-lang="en" aria-pressed="true">EN</button>
+    <button class="lang-btn" type="button" data-lang="ru" aria-pressed="false">RU</button>
+    <button class="lang-btn" type="button" data-lang="de" aria-pressed="false">DE</button>
+  </div>
+  <h1 id="mainTitle">Stop <span>CSAM</span></h1>
+  <p data-i18n="subtitle"></p>
+  <a href="#orgs" class="hero-cta" data-i18n="hero_btn"></a>
+</header>
+<main>
+<section id="orgs">
+  <h2 class="section-title" data-i18n="sec_orgs"></h2>
+  <div class="grid">
+    <article class="card"><h3>NCMEC CyberTipline</h3><div class="meta"><span data-i18n="country_us"></span><span data-i18n="purpose_report"></span><span>report.cybertip.org</span></div><p data-i18n="org_ncmec"></p><a href="https://report.cybertip.org/" target="_blank" rel="noopener noreferrer" class="btn" data-i18n="btn_report"></a></article>
+    <article class="card"><h3>IWF</h3><div class="meta"><span data-i18n="country_uk"></span><span data-i18n="purpose_hotline"></span><span>report.iwf.org.uk</span></div><p data-i18n="org_iwf"></p><a href="https://report.iwf.org.uk/" target="_blank" rel="noopener noreferrer" class="btn" data-i18n="btn_report"></a></article>
+    <article class="card"><h3>INHOPE</h3><div class="meta"><span data-i18n="country_network"></span><span data-i18n="purpose_network"></span><span>inhope.org</span></div><p data-i18n="org_inhope"></p><a href="https://www.inhope.org/" target="_blank" rel="noopener noreferrer" class="btn" data-i18n="btn_find_hotline"></a></article>
+    <article class="card"><h3>Jugendschutz.net</h3><div class="meta"><span data-i18n="country_de"></span><span data-i18n="purpose_youth"></span><span>jugendschutz.net</span></div><p data-i18n="org_jugendschutz"></p><a href="https://www.jugendschutz.net/" target="_blank" rel="noopener noreferrer" class="btn" data-i18n="btn_report"></a></article>
+    <article class="card"><h3>Internet-Beschwerdestelle</h3><div class="meta"><span data-i18n="country_de"></span><span data-i18n="purpose_complaint"></span><span>internet-beschwerdestelle.de</span></div><p data-i18n="org_beschwerde"></p><a href="https://www.internet-beschwerdestelle.de/" target="_blank" rel="noopener noreferrer" class="btn" data-i18n="btn_report"></a></article>
+  </div>
+</section>
+<section id="checker">
+  <h2 class="section-title" data-i18n="sec_checker"></h2>
+  <div class="form-box">
+    <p class="checker-desc" data-i18n="checker_desc"></p>
+    <form id="urlForm" novalidate>
+      <div class="input-group">
+        <label for="checkUrl" class="sr-only" data-i18n="label_url"></label>
+        <input type="text" id="checkUrl" name="checkUrl" class="form-control" placeholder="https://..." autocomplete="off" spellcheck="false" aria-describedby="checkerHelp" required>
+        <button type="submit" class="btn-check" data-i18n="btn_check"></button>
+      </div>
+    </form>
+    <div id="checkResult" class="msg" role="status" aria-live="polite"></div>
+  </div>
+</section>
+<section id="rules">
+  <h2 class="section-title" data-i18n="sec_rules"></h2>
+  <div class="text-block">
+    <h3 data-i18n="rule_1_title"></h3><p data-i18n="rule_1_desc"></p>
+    <h3 data-i18n="rule_2_title"></h3><p data-i18n="rule_2_desc"></p>
+    <h3 data-i18n="rule_3_title"></h3><p data-i18n="rule_3_desc"></p>
+    <h3 data-i18n="rule_4_title"></h3><p data-i18n="rule_4_desc"></p>
+    <h3 data-i18n="rule_5_title"></h3><p data-i18n="rule_5_desc"></p>
+  </div>
+</section>
+<section id="faq">
+  <h2 class="section-title" data-i18n="sec_faq"></h2>
+  <details><summary data-i18n="faq_1_q"></summary><div class="answer" data-i18n="faq_1_a"></div></details>
+  <details><summary data-i18n="faq_2_q"></summary><div class="answer" data-i18n="faq_2_a"></div></details>
+  <details><summary data-i18n="faq_3_q"></summary><div class="answer" data-i18n="faq_3_a"></div></details>
+  <details><summary data-i18n="faq_4_q"></summary><div class="answer" data-i18n="faq_4_a"></div></details>
+  <details><summary data-i18n="faq_5_q"></summary><div class="answer" data-i18n="faq_5_a"></div></details>
+</section>
+<section id="about">
+  <h2 class="section-title" data-i18n="sec_about"></h2>
+  <div class="text-block">
+    <p data-i18n="about_mission"></p>
+    <h3 data-i18n="about_what_title"></h3><ul><li data-i18n="about_what_1"></li><li data-i18n="about_what_2"></li><li data-i18n="about_what_3"></li><li data-i18n="about_what_4"></li></ul>
+    <h3 data-i18n="about_not_title"></h3><ul><li data-i18n="about_not_1"></li><li data-i18n="about_not_2"></li><li data-i18n="about_not_3"></li><li data-i18n="about_not_4"></li></ul>
+    <h3 data-i18n="about_principle_title"></h3><p data-i18n="about_principle"></p>
+  </div>
+</section>
+<section id="privacy">
+  <h2 class="section-title" data-i18n="sec_privacy"></h2>
+  <div class="text-block">
+    <h3 data-i18n="priv_data_title"></h3><p data-i18n="priv_data"></p>
+    <h3 data-i18n="priv_form_title"></h3><p data-i18n="priv_form"></p>
+    <h3 data-i18n="priv_checker_title"></h3><p data-i18n="priv_checker"></p>
+    <h3 data-i18n="priv_links_title"></h3><p data-i18n="priv_links"></p>
+    <h3 data-i18n="priv_children_title"></h3><p data-i18n="priv_children"></p>
+  </div>
+</section>
+</main>
+<footer>
+  <nav class="foot-links" aria-label="Footer navigation">
+    <a href="#orgs" data-i18n="foot_report"></a><a href="#rules" data-i18n="foot_rules"></a><a href="#faq" data-i18n="foot_faq"></a><a href="#about" data-i18n="foot_about"></a><a href="#privacy" data-i18n="foot_privacy"></a>
+  </nav>
+  <p data-i18n="footer_txt"></p>
+</footer>
+<script>
+const translations = {
+en:{
+emergency:"If a child is in immediate danger, contact your local emergency services now.",
+subtitle:"An information hub for reporting suspected child sexual abuse material. This site does not receive reports and makes no false promises.",
+hero_btn:"How to report a concern",
+sec_orgs:"Reporting Organizations and Hotline Networks",
+country_us:"Region: United States",country_uk:"Region: United Kingdom",country_network:"Region: International network",country_de:"Region: Germany",
+purpose_report:"Role: Reporting service",purpose_hotline:"Role: Reporting hotline",purpose_network:"Role: National hotline network",purpose_youth:"Role: Youth protection",purpose_complaint:"Role: Internet complaint office",
+org_ncmec:"A US-based reporting service for suspected child sexual exploitation. Reports may be made available to relevant law-enforcement authorities. Procedures and outcomes vary.",
+org_iwf:"A UK-based hotline that assesses reports under its remit. Its work and any removal action depend on the applicable law, location and cooperation of relevant providers.",
+org_inhope:"An international network of national hotlines. Use its website to identify the appropriate hotline for your country; INHOPE is not a single direct-reporting portal.",
+org_jugendschutz:"A German organization that monitors online content harmful to minors and provides a reporting route. Follow its current official guidance for the scope and process of a report.",
+org_beschwerde:"A German internet complaint service operated by eco and FSM. It reviews complaints within its remit; procedures and possible outcomes depend on the case.",
+btn_report:"Official reporting information",btn_find_hotline:"Find a local hotline",
+sec_checker:"Basic URL Format Check",
+checker_desc:"This tool only checks whether a URL can be parsed as an HTTP or HTTPS address. It does not open the address or check its safety, existence or content. Do not paste links to suspected illegal material here.",
+label_url:"URL",btn_check:"Check format",
+sec_rules:"Safety Rules",
+rule_1_title:"1. Close the page",rule_1_desc:"If you unexpectedly encounter suspected illegal material, close the page and do not return to it.",
+rule_2_title:"2. Do not save or share",rule_2_desc:"Do not download, screenshot, copy, forward or upload the material. Do not collect evidence yourself.",
+rule_3_title:"3. Report through an official channel",rule_3_desc:"Use an appropriate official reporting organization. Follow its instructions and describe the concern without searching for or collecting additional material.",
+rule_4_title:"4. Do not investigate",rule_4_desc:"Do not contact people involved, visit related pages or try to identify anyone. Leave investigation to trained professionals.",
+rule_5_title:"5. Look after yourself",rule_5_desc:"Do not share personal information unnecessarily. If the experience upset you, speak with a trusted adult or appropriate support service.",
+sec_faq:"Frequently Asked Questions",
+faq_1_q:"What should I do if I encounter suspected material?",faq_1_a:"Close the page. Do not save, copy or share anything. Use an appropriate official reporting channel and follow its instructions.",
+faq_2_q:"Can I submit a report through this website?",faq_2_a:"No. This is an informational website only. It has no report-submission form or reporting backend.",
+faq_3_q:"What happens after a report?",faq_3_a:"Processes differ by organization and country. A service may assess a report, contact a provider or refer information to an appropriate authority. No particular outcome or reply is guaranteed.",
+faq_4_q:"Will my report be anonymous?",faq_4_a:"Anonymity and contact-information requirements vary. Read the chosen organization's current reporting instructions and privacy information before submitting anything.",
+faq_5_q:"What if I opened something accidentally?",faq_5_a:"Close the page. Do not save, download, copy or distribute the material, and do not investigate further. If you are worried, speak with a trusted adult and use an appropriate official reporting channel.",
+sec_about:"About the Project",about_mission:"Stop CSAM is an informational project. The site itself does not receive reports or intentionally collect visitor-submitted personal information. The hosting provider may process technical request data as described below.",
+about_what_title:"What this site does",about_what_1:"Provides links to reporting organizations and national hotline networks.",about_what_2:"Explains safe steps to take after accidental discovery.",about_what_3:"Offers a local, basic HTTP/HTTPS URL-format check.",about_what_4:"Provides English, Russian and German language options.",
+about_not_title:"What this site does not do",about_not_1:"It does not accept, store or forward reports.",about_not_2:"It does not open URLs or assess their safety, existence or content.",about_not_3:"It does not intentionally use analytics or advertising trackers.",about_not_4:"It cannot guarantee content removal, an investigation or law-enforcement action.",
+about_principle_title:"Principle",about_principle:"Accuracy and child safety come first. Do not use this site to upload, store or share suspected illegal material.",
+sec_privacy:"Privacy Information",priv_data_title:"Technical data",priv_data:"This page does not include analytics, advertising trackers or a report-submission system. However, the hosting provider may process technical request data, such as IP addresses, timestamps and server logs, to operate and secure the website. Check the hosting provider's privacy information for details.",
+priv_form_title:"Report submission",priv_form:"There is no form on this website. No report or URL entered into the format checker is sent to this website's operator.",
+priv_checker_title:"URL checker",priv_checker:"The format check runs locally in your browser using the built-in URL parser. It does not intentionally send the entered text to an external service. Avoid entering links to suspected illegal material.",
+priv_links_title:"External links",priv_links:"External organizations have their own websites and privacy practices. Review their current information before using their services.",
+priv_children_title:"Child safety",priv_children:"The site is designed as a text-based information resource and does not display explicit imagery. It is not an emergency service.",
+foot_report:"Reporting links",foot_rules:"Safety",foot_faq:"FAQ",foot_about:"About",foot_privacy:"Privacy",footer_txt:"An informational resource focused on safer reporting and child protection.",
+url_ok:"The address has a basic HTTP/HTTPS URL format. This does not indicate that it is safe, exists or contains legitimate material.",url_bad:"The address could not be parsed as a complete URL. Enter a full address such as https://example.com.",url_protocol:"Only HTTP and HTTPS addresses are accepted."
+},
+ru:{
+emergency:"Если ребёнок находится в непосредственной опасности, немедленно обратитесь в местную экстренную службу.",
+subtitle:"Информационный ресурс о том, куда сообщать о предполагаемых материалах сексуального насилия над детьми. Сайт не принимает жалобы и не даёт ложных обещаний.",
+hero_btn:"Как сообщить о проблеме",sec_orgs:"Организации и сети горячих линий",
+country_us:"Регион: США",country_uk:"Регион: Великобритания",country_network:"Регион: международная сеть",country_de:"Регион: Германия",
+purpose_report:"Назначение: приём сообщений",purpose_hotline:"Назначение: горячая линия",purpose_network:"Назначение: сеть национальных линий",purpose_youth:"Назначение: защита детей",purpose_complaint:"Назначение: интернет-приёмная жалоб",
+org_ncmec:"Американская служба для сообщений о предполагаемой сексуальной эксплуатации детей. Информация может передаваться соответствующим правоохранительным органам. Процедуры и результаты различаются.",
+org_iwf:"Британская горячая линия, рассматривающая сообщения в пределах своей компетенции. Возможные действия зависят от закона, местонахождения материалов и сотрудничества провайдеров.",
+org_inhope:"Международная сеть национальных горячих линий. На сайте можно найти подходящую линию для своей страны. INHOPE — не единый портал для прямой отправки жалоб.",
+org_jugendschutz:"Немецкая организация, занимающаяся онлайн-контентом, вредным для несовершеннолетних, и предоставляющая канал для сообщений. Уточняйте актуальные правила на официальном сайте.",
+org_beschwerde:"Немецкая служба интернет-жалоб, созданная eco и FSM. Рассматривает обращения в пределах своей компетенции; процедуры и результаты зависят от ситуации.",
+btn_report:"Официальная информация",btn_find_hotline:"Найти местную горячую линию",
+sec_checker:"Базовая проверка формата URL",checker_desc:"Инструмент проверяет только то, можно ли разобрать адрес как URL с HTTP или HTTPS. Он не открывает адрес и не проверяет безопасность, существование или содержимое сайта. Не вставляйте сюда ссылки на предполагаемые незаконные материалы.",
+label_url:"URL",btn_check:"Проверить формат",
+sec_rules:"Правила безопасности",
+rule_1_title:"1. Закройте страницу",rule_1_desc:"Если вы случайно столкнулись с подозрительным незаконным материалом, закройте страницу и не возвращайтесь к ней.",
+rule_2_title:"2. Не сохраняйте и не распространяйте",rule_2_desc:"Не скачивайте, не фотографируйте, не копируйте, не пересылайте и не загружайте такие материалы. Не собирайте доказательства самостоятельно.",
+rule_3_title:"3. Сообщите через официальный канал",rule_3_desc:"Используйте подходящую официальную организацию и следуйте её инструкциям. Опишите проблему, не разыскивая и не собирая дополнительные материалы.",
+rule_4_title:"4. Не расследуйте самостоятельно",rule_4_desc:"Не связывайтесь с причастными людьми, не посещайте связанные страницы и не пытайтесь кого-либо идентифицировать. Расследование должны проводить специалисты.",
+rule_5_title:"5. Позаботьтесь о себе",rule_5_desc:"Не раскрывайте личные данные без необходимости. Если увиденное вас расстроило, поговорите с доверенным взрослым или подходящей службой поддержки.",
+sec_faq:"Частые вопросы",
+faq_1_q:"Что делать, если я случайно увидел подозрительный материал?",faq_1_a:"Закройте страницу. Ничего не сохраняйте, не копируйте и не пересылайте. Используйте подходящий официальный канал и следуйте его инструкциям.",
+faq_2_q:"Можно ли отправить жалобу через этот сайт?",faq_2_a:"Нет. Это только информационный сайт. Здесь нет формы отправки жалоб или серверной системы их приёма.",
+faq_3_q:"Что происходит после отправки жалобы?",faq_3_a:"Порядок действий зависит от организации и страны. Служба может оценить сообщение, связаться с провайдером или передать информацию компетентным органам. Конкретный результат или ответ не гарантируется.",
+faq_4_q:"Будет ли моя жалоба анонимной?",faq_4_a:"Правила анонимности и требования к контактным данным различаются. Перед отправкой ознакомьтесь с актуальными инструкциями и политикой конфиденциальности выбранной организации.",
+faq_5_q:"Что делать, если я открыл страницу случайно?",faq_5_a:"Закройте страницу. Не сохраняйте, не скачивайте, не копируйте и не распространяйте материалы; не пытайтесь расследовать ситуацию. Если вы переживаете, поговорите с доверенным взрослым и воспользуйтесь официальным каналом сообщения.",
+sec_about:"О проекте",about_mission:"Stop CSAM — информационный проект. Сам сайт не принимает жалобы и намеренно не собирает персональные данные, которые посетители могли бы отправить через формы. Хостинг-провайдер может обрабатывать технические данные, как указано ниже.",
+about_what_title:"Что делает сайт",about_what_1:"Даёт ссылки на организации и национальные сети горячих линий.",about_what_2:"Объясняет безопасные действия при случайном обнаружении.",about_what_3:"Предлагает локальную базовую проверку формата URL HTTP/HTTPS.",about_what_4:"Поддерживает английский, русский и немецкий языки.",
+about_not_title:"Чего сайт не делает",about_not_1:"Не принимает, не хранит и не пересылает жалобы.",about_not_2:"Не открывает URL и не оценивает безопасность, существование или содержимое сайтов.",about_not_3:"Намеренно не использует аналитику и рекламные трекеры.",about_not_4:"Не гарантирует удаление материалов, расследование или действия полиции.",
+about_principle_title:"Главный принцип",about_principle:"Точность и безопасность детей важнее всего. Не используйте этот сайт для загрузки, хранения или пересылки предполагаемых незаконных материалов.",
+sec_privacy:"Информация о конфиденциальности",priv_data_title:"Технические данные",priv_data:"На странице нет аналитики, рекламных трекеров или системы отправки жалоб. Однако хостинг-провайдер может обрабатывать технические данные запросов, например IP-адреса, время запросов и серверные журналы, для работы и защиты сайта. Подробности следует смотреть в политике конфиденциальности хостинг-провайдера.",
+priv_form_title:"Отправка жалоб",priv_form:"На сайте нет формы. Жалоба или адрес, введённый в проверку формата, не отправляются владельцу этого сайта.",
+priv_checker_title:"Проверка URL",priv_checker:"Проверка выполняется локально в браузере с помощью встроенного обработчика URL. Введённый текст намеренно не отправляется во внешние сервисы. Не вводите ссылки на предполагаемые незаконные материалы.",
+priv_links_title:"Внешние ссылки",priv_links:"У сторонних организаций собственные сайты и правила обработки данных. Перед использованием их сервисов ознакомьтесь с актуальной информацией.",
+priv_children_title:"Безопасность детей",priv_children:"Сайт задуман как текстовый информационный ресурс и не показывает откровенные изображения. Он не является экстренной службой.",
+foot_report:"Куда сообщить",foot_rules:"Безопасность",foot_faq:"Вопросы",foot_about:"О проекте",foot_privacy:"Приватность",footer_txt:"Информационный ресурс о безопасном сообщении и защите детей.",
+url_ok:"Адрес имеет базовый формат URL с HTTP/HTTPS. Это не означает, что он безопасен, существует или содержит законные материалы.",url_bad:"Не удалось распознать полный URL. Введите полный адрес, например https://example.com.",url_protocol:"Принимаются только адреса HTTP и HTTPS."
+},
+de:{
+emergency:"Wenn ein Kind unmittelbar gefährdet ist, wenden Sie sich sofort an den örtlichen Notruf.",
+subtitle:"Eine Informationsseite dazu, wo mutmaßliche Darstellungen sexualisierter Gewalt gegen Kinder gemeldet werden können. Diese Website nimmt keine Meldungen entgegen und macht keine falschen Versprechen.",
+hero_btn:"Wie kann ich etwas melden?",sec_orgs:"Meldestellen und Hotline-Netzwerke",
+country_us:"Region: Vereinigte Staaten",country_uk:"Region: Vereinigtes Königreich",country_network:"Region: internationales Netzwerk",country_de:"Region: Deutschland",
+purpose_report:"Aufgabe: Meldestelle",purpose_hotline:"Aufgabe: Hotline",purpose_network:"Aufgabe: nationales Hotline-Netzwerk",purpose_youth:"Aufgabe: Jugendschutz",purpose_complaint:"Aufgabe: Internet-Beschwerdestelle",
+org_ncmec:"Eine US-amerikanische Meldestelle für mutmaßliche sexuelle Ausbeutung von Kindern. Meldungen können zuständigen Strafverfolgungsbehörden zugänglich gemacht werden. Verfahren und Ergebnisse unterscheiden sich.",
+org_iwf:"Eine britische Hotline, die Meldungen innerhalb ihres Zuständigkeitsbereichs bewertet. Mögliche Maßnahmen hängen vom geltenden Recht, dem Standort und der Mitwirkung von Anbietern ab.",
+org_inhope:"Ein internationales Netzwerk nationaler Hotlines. Über die Website lässt sich die zuständige Hotline des eigenen Landes finden. INHOPE ist kein einzelnes Portal für direkte Meldungen.",
+org_jugendschutz:"Eine deutsche Stelle, die jugendgefährdende Online-Inhalte beobachtet und eine Meldemöglichkeit anbietet. Bitte beachten Sie die aktuellen Hinweise auf der offiziellen Website.",
+org_beschwerde:"Eine deutsche Internet-Beschwerdestelle von eco und FSM. Sie prüft Beschwerden innerhalb ihres Zuständigkeitsbereichs; Verfahren und mögliche Ergebnisse hängen vom Einzelfall ab.",
+btn_report:"Offizielle Informationen",btn_find_hotline:"Nationale Meldestelle finden",
+sec_checker:"Einfache URL-Formatprüfung",checker_desc:"Dieses Werkzeug prüft nur, ob eine Adresse als HTTP- oder HTTPS-URL gelesen werden kann. Es öffnet die Adresse nicht und prüft weder Sicherheit noch Existenz oder Inhalt. Fügen Sie hier keine Links zu mutmaßlich illegalem Material ein.",
+label_url:"URL",btn_check:"Format prüfen",
+sec_rules:"Sicherheitsregeln",
+rule_1_title:"1. Seite schließen",rule_1_desc:"Wenn Sie unerwartet auf mutmaßlich illegales Material stoßen, schließen Sie die Seite und kehren Sie nicht zurück.",
+rule_2_title:"2. Nicht speichern oder teilen",rule_2_desc:"Laden Sie das Material nicht herunter, erstellen Sie keine Screenshots, kopieren oder versenden Sie es nicht und laden Sie es nirgendwo hoch. Sammeln Sie keine Beweise selbst.",
+rule_3_title:"3. Über eine offizielle Stelle melden",rule_3_desc:"Nutzen Sie eine geeignete offizielle Meldestelle und folgen Sie deren Anweisungen. Beschreiben Sie den Vorfall, ohne weiteres Material zu suchen oder zu sammeln.",
+rule_4_title:"4. Nicht selbst ermitteln",rule_4_desc:"Kontaktieren Sie keine Beteiligten, besuchen Sie keine zugehörigen Seiten und versuchen Sie nicht, Personen zu identifizieren. Überlassen Sie Ermittlungen Fachleuten.",
+rule_5_title:"5. Auf sich selbst achten",rule_5_desc:"Geben Sie persönliche Daten nicht unnötig weiter. Wenn Sie das Erlebte belastet, sprechen Sie mit einer Vertrauensperson oder einer geeigneten Beratungsstelle.",
+sec_faq:"Häufige Fragen",
+faq_1_q:"Was soll ich tun, wenn ich mutmaßliches Material entdecke?",faq_1_a:"Schließen Sie die Seite. Speichern, kopieren oder teilen Sie nichts. Nutzen Sie eine geeignete offizielle Meldestelle und befolgen Sie deren Hinweise.",
+faq_2_q:"Kann ich über diese Website eine Meldung senden?",faq_2_a:"Nein. Diese Website ist ausschließlich informativ. Es gibt kein Meldeformular und kein Backend zur Entgegennahme von Meldungen.",
+faq_3_q:"Was passiert nach einer Meldung?",faq_3_a:"Die Abläufe unterscheiden sich je nach Organisation und Land. Eine Stelle kann eine Meldung prüfen, einen Anbieter kontaktieren oder Informationen an zuständige Behörden weitergeben. Ein bestimmtes Ergebnis oder eine Antwort ist nicht garantiert.",
+faq_4_q:"Ist meine Meldung anonym?",faq_4_a:"Regeln zur Anonymität und Anforderungen an Kontaktdaten unterscheiden sich. Lesen Sie vor einer Meldung die aktuellen Hinweise und Datenschutzinformationen der jeweiligen Stelle.",
+faq_5_q:"Was ist, wenn ich die Seite versehentlich geöffnet habe?",faq_5_a:"Schließen Sie die Seite. Speichern, laden, kopieren oder verbreiten Sie nichts und ermitteln Sie nicht selbst. Wenn Sie beunruhigt sind, sprechen Sie mit einer Vertrauensperson und nutzen Sie eine offizielle Meldestelle.",
+sec_about:"Über das Projekt",about_mission:"Stop CSAM ist ein Informationsprojekt. Die Website nimmt selbst keine Meldungen entgegen und erhebt nicht absichtlich personenbezogene Angaben über Formulare. Der Hosting-Anbieter kann technische Daten verarbeiten, wie unten beschrieben.",
+about_what_title:"Was diese Website bietet",about_what_1:"Links zu Meldestellen und nationalen Hotline-Netzwerken.",about_what_2:"Sicherheitshinweise für den Fall einer versehentlichen Entdeckung.",about_what_3:"Eine lokale, einfache Prüfung des HTTP/HTTPS-URL-Formats.",about_what_4:"Englische, russische und deutsche Sprachversionen.",
+about_not_title:"Was diese Website nicht tut",about_not_1:"Sie nimmt keine Meldungen entgegen, speichert oder leitet sie weiter.",about_not_2:"Sie öffnet keine URLs und prüft weder Sicherheit noch Existenz oder Inhalt.",about_not_3:"Sie verwendet absichtlich keine Analyse- oder Werbe-Tracker.",about_not_4:"Sie garantiert weder eine Entfernung noch Ermittlungen oder Maßnahmen der Strafverfolgung.",
+about_principle_title:"Grundsatz",about_principle:"Genauigkeit und Kinderschutz stehen an erster Stelle. Laden Sie mutmaßlich illegales Material nicht auf diese Website hoch und speichern oder teilen Sie es nicht darüber.",
+sec_privacy:"Datenschutzhinweise",priv_data_title:"Technische Daten",priv_data:"Diese Seite enthält keine Analyse- oder Werbe-Tracker und kein Meldesystem. Der Hosting-Anbieter kann jedoch technische Anfragedaten wie IP-Adressen, Zeitstempel und Serverprotokolle verarbeiten, um die Website zu betreiben und zu schützen. Einzelheiten finden Sie in den Datenschutzinformationen des Hosting-Anbieters.",
+priv_form_title:"Meldungen",priv_form:"Auf dieser Website gibt es kein Formular. Eine Meldung oder eine im Formatprüfer eingegebene Adresse wird nicht an den Betreiber dieser Website gesendet.",
+priv_checker_title:"URL-Prüfer",priv_checker:"Die Formatprüfung läuft lokal im Browser mit dem integrierten URL-Parser. Der eingegebene Text wird nicht absichtlich an externe Dienste gesendet. Geben Sie keine Links zu mutmaßlich illegalem Material ein.",
+priv_links_title:"Externe Links",priv_links:"Externe Organisationen haben eigene Websites und Datenschutzpraktiken. Informieren Sie sich vor der Nutzung über deren aktuelle Hinweise.",
+priv_children_title:"Kinderschutz",priv_children:"Die Website ist als textbasierte Informationsquelle gedacht und zeigt keine expliziten Bilder. Sie ist kein Notfalldienst.",
+foot_report:"Meldestellen",foot_rules:"Sicherheit",foot_faq:"FAQ",foot_about:"Über das Projekt",foot_privacy:"Datenschutz",footer_txt:"Eine Informationsquelle für sichere Meldungen und den Schutz von Kindern.",
+url_ok:"Die Adresse hat ein grundlegendes HTTP/HTTPS-URL-Format. Das sagt nichts darüber aus, ob sie sicher ist, existiert oder rechtmäßige Inhalte enthält.",url_bad:"Die vollständige URL konnte nicht gelesen werden. Geben Sie eine vollständige Adresse ein, z. B. https://example.com.",url_protocol:"Es werden nur HTTP- und HTTPS-Adressen akzeptiert."
+}
+};
+
+let currentLang="en";
+function setLang(lang){
+  if(!translations[lang]) return;
+  currentLang=lang;
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const value=translations[lang][el.dataset.i18n];
+    if(typeof value==="string") el.textContent=value;
+  });
+  const bar=document.getElementById("emergencyBar");
+  bar.textContent=translations[lang].emergency;
+  document.querySelectorAll(".lang-btn").forEach(btn=>{
+    const active=btn.dataset.lang===lang;
+    btn.classList.toggle("active",active);
+    btn.setAttribute("aria-pressed",String(active));
+  });
+  const result=document.getElementById("checkResult");
+  result.className="msg";
+  result.textContent="";
+}
+document.querySelectorAll(".lang-btn").forEach(btn=>btn.addEventListener("click",()=>setLang(btn.dataset.lang)));
+
+document.getElementById("urlForm").addEventListener("submit",event=>{
+  event.preventDefault();
+  const raw=document.getElementById("checkUrl").value.trim();
+  const result=document.getElementById("checkResult");
+  const t=translations[currentLang];
+  if(!raw){result.className="msg show error";result.textContent=t.url_bad;return;}
+  let parsed;
+  try{parsed=new URL(raw);}catch{result.className="msg show error";result.textContent=t.url_bad;return;}
+  if(parsed.protocol!=="http:"&&parsed.protocol!=="https:"){result.className="msg show error";result.textContent=t.url_protocol;return;}
+  if(!parsed.hostname){result.className="msg show error";result.textContent=t.url_bad;return;}
+  result.className="msg show warn";
+  result.textContent=t.url_ok;
+});
+setLang("en");
+</script>
+</body>
+</html>
